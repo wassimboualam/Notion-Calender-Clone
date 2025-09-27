@@ -1,0 +1,50 @@
+.table {
+    width: 10000px;
+    height: 10000px;
+}
+
+.table-head > *,
+.hour,
+.day > div {
+    width: 100px;
+    height: 30px;
+    border: 1px solid black;
+}
+
+.table-head {
+    display: flex;
+}
+
+/* To make it scroll sideways*/
+.table-body, .table-head {
+    overflow-x: visible;
+    position: relative;
+    display: flex;  
+}
+
+.side-bar {
+    left: 0px;
+    position: sticky;
+    display: inline;
+    &.hours {
+        background-color: rgb(204, 203, 203);
+    }
+    &.empty {
+        background-color: rgb(236, 236, 236);
+    }
+}
+
+
+
+.days {
+    display: flex;
+}
+
+
+
+
+
+
+
+
+
