@@ -1,15 +1,19 @@
-.table-cell {
-    width: 100px;
-    height: 30px;
-    border: 1px solid black;
+.table {
+    width: 1200px;
 }
 
 /* To make it scroll sideways */
 .table-body, .table-head {
-    width: 1200px;
+    width: 100%;
     overflow-x: visible;
     position: relative;
     display: flex;  
+}
+
+.table-cell {
+    width: 100px;
+    height: 30px;
+    border: 1px solid black;
 }
 
 .side-bar {
@@ -25,4 +29,17 @@
 
 .days {
     display: flex;
+}
+
+.today {
+    color: black;
+    font-weight: 600;
+    & > span {
+        display: inline-block;
+        aspect-ratio: 1/1;
+        width: 25px;
+        color: white;
+        background-color: red;
+        text-align: center;
+    }
 }
