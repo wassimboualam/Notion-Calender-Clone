@@ -11,7 +11,7 @@ export default function DatesRow(props) {
         {formatedDays.map(day => {
             const dayArr = day.split(" ");
             return <div className={"date table-cell"+(today==day?" today":"")}>
-                {dayArr[0]} <span>{dayArr[1]}</span>
+                {dayArr[0]} <span >{dayArr[1]}</span>
             </div>
         }
         )}

@@ -11,14 +11,16 @@
 }
 
 .table-cell {
-    width: 100px;
-    height: 30px;
+    width: var(--cell-width);
+    height: var(--cell-height);
     border: 1px solid black;
+    box-sizing: border-box;
 }
 
 .side-bar {
     left: 0px;
     position: sticky;
+    z-index: 1;
     &.hours {
         background-color: rgb(204, 203, 203);
     }
@@ -31,6 +33,10 @@
     display: flex;
 }
 
+.day {
+    position: relative;
+}
+
 .today {
     color: black;
     font-weight: 600;
@@ -41,5 +47,42 @@
         color: white;
         background-color: red;
         text-align: center;
+    }
+}
+
+.time-indicator, .time-line {
+    display: inline-block;
+    position: absolute;
+    right: 0px;
+    background-color: red;
+
+    &.time-indicator {
+        width: 45px;
+        height: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    
+    &.time-line {
+        width: var(--cell-width);
+        height: 1px;
+        margin: 1px;
+    }
+}
+
+.follow-time {
+    top: var(--top);
+    &.time-indicator {
+        top: var(--indicator-top)
+    }
+}
+
+
+.today {
+    & .time-line {
+        height: 3px;
+        margin: 0px;
     }
 }

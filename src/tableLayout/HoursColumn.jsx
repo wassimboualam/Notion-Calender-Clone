@@ -1,6 +1,15 @@
+import showTime from "../utils/showTime";
+
 export default function HoursColumn(props) {
+    const { time } = props;
+
+
+
+
     return (
     <div className="hours side-bar">
+        <div className="time-indicator follow-time">{showTime(time)}</div>
+        <div className="hour table-cell">12AM</div>
         <div className="hour table-cell">1AM</div>
         <div className="hour table-cell">2AM</div>
         <div className="hour table-cell">3AM</div>
@@ -24,7 +33,6 @@ export default function HoursColumn(props) {
         <div className="hour table-cell">9PM</div>
         <div className="hour table-cell">10PM</div>
         <div className="hour table-cell">11PM</div>
-        <div className="hour table-cell">12AM</div>
     </div>
 
     )
