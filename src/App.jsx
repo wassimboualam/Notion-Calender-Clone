@@ -1,13 +1,16 @@
 import { useState } from 'react'
 import CalenderTable from './tableLayout/CalenderTable'
+import { TimeProvider } from './providers/Time'
+import { DaysProvider } from './providers/Days'
 
 function App() {
-  const [count, setCount] = useState(0)
 
   return (
-    <>
-    <CalenderTable />
-    </>
+    <TimeProvider>
+      <DaysProvider>
+        <CalenderTable />
+      </DaysProvider>
+    </TimeProvider>
   )
 }
 

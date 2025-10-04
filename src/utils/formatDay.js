@@ -1,4 +1,3 @@
-
 // Converts day to a format like: Tue 23, Wed 24 ...
 function formatDay(day) {
     day = day.toString();

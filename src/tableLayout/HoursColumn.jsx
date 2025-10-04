@@ -1,7 +1,9 @@
+import { useContext } from "react";
 import showTime from "../utils/showTime";
+import { TimeContext } from "../providers/Time";
 
 export default function HoursColumn(props) {
-    const { time } = props;
+    const { time } = useContext(TimeContext);
 
 
 
