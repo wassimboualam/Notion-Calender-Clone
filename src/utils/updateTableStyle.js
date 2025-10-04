@@ -3,19 +3,23 @@ import { TimeContext } from "../providers/Time";
 
 
 const cellDimentions = {
-    width: 100,
-    height: 40
+    width: 120,
+    height: 60
 };
 
 // Time indicator height
 const indicatorHeight = 20;
+
+const tableLength = 1500;
 
 function updateTableStyle(time) {
     const tableStyle = {
         "--cell-width": cellDimentions.width+"px",
         "--cell-height": cellDimentions.height+"px",
         "--top": "",
-        "--indicator-top":""
+        "--indicator-top":"",
+        "--indicator-height":indicatorHeight+"px",
+        "--table-length": tableLength+"px"
     };
     // This is to keep time lines up to date with the current time
     const timeInMinutes = time.getHours() * 60 + time.getMinutes();

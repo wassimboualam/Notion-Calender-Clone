@@ -5,36 +5,29 @@ import { TimeContext } from "../providers/Time";
 export default function HoursColumn(props) {
     const { time } = useContext(TimeContext);
 
+    const timesOfDay = [
+        "12AM", "1AM", "2AM", "3AM", "4AM", "5AM", "6AM", "7AM", "8AM", "9AM", "10AM", "11AM",
+        "12PM", "1PM", "2PM", "3PM", "4PM", "5PM", "6PM", "7PM", "8PM", "9PM", "10PM", "11PM"
+    ];
+
+    function getTimeOfDay() {
+        const hours = time.getHours();
+        return hours<=12? hours+"AM" : (hours-12)+"PM";
+    }
 
 
 
     return (
     <div className="hours side-bar">
         <div className="time-indicator follow-time">{showTime(time)}</div>
-        <div className="hour table-cell">12AM</div>
-        <div className="hour table-cell">1AM</div>
-        <div className="hour table-cell">2AM</div>
-        <div className="hour table-cell">3AM</div>
-        <div className="hour table-cell">4AM</div>
-        <div className="hour table-cell">5AM</div>
-        <div className="hour table-cell">6AM</div>
-        <div className="hour table-cell">7AM</div>
-        <div className="hour table-cell">8AM</div>
-        <div className="hour table-cell">9AM</div>
-        <div className="hour table-cell">10AM</div>
-        <div className="hour table-cell">11AM</div>
-        <div className="hour table-cell">12PM</div>
-        <div className="hour table-cell">1PM</div>
-        <div className="hour table-cell">2PM</div>
-        <div className="hour table-cell">3PM</div>
-        <div className="hour table-cell">4PM</div>
-        <div className="hour table-cell">5PM</div>
-        <div className="hour table-cell">6PM</div>
-        <div className="hour table-cell">7PM</div>
-        <div className="hour table-cell">8PM</div>
-        <div className="hour table-cell">9PM</div>
-        <div className="hour table-cell">10PM</div>
-        <div className="hour table-cell">11PM</div>
+        {timesOfDay.map(v => {
+            if (getTimeOfDay() == v && time.getMinutes() > 30) {
+                
+                return <div className="hour table-cell"></div>;
+            }
+            return <div className="hour table-cell">{v}</div>;
+        })}
+        
     </div>
 
     )
