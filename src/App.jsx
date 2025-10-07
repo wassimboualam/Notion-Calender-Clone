@@ -2,15 +2,25 @@ import { useState } from 'react'
 import CalenderTable from './tableLayout/CalenderTable'
 import { TimeProvider } from './providers/Time'
 import { DaysProvider } from './providers/Days'
+import NewEventForm from './events/NewEventForm'
+import { EventsProvider } from './providers/Events'
 
 function App() {
 
   return (
+    <>
+    <NewEventForm />
+      
     <TimeProvider>
       <DaysProvider>
-        <CalenderTable />
+        <EventsProvider>
+
+          <CalenderTable />
+          
+        </EventsProvider>
       </DaysProvider>
     </TimeProvider>
+    </>
   )
 }
 

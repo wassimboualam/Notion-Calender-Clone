@@ -1,0 +1,52 @@
+class EventHandler {
+    static get events() {
+        const localEvents = JSON.parse(
+            localStorage.getItem("events")
+        );
+
+        return localEvents?localEvents:[];
+    }
+
+    static set events(e) {
+        localStorage.setItem(
+            "events", 
+            JSON.stringify(e)
+        );
+    }
+
+    static getEvent(id) {
+        const events = this.events;
+        return events.find(event=>event.id == id);
+    }
+
+    static createEvent(eventData="") {
+        const events = this.events;
+
+        events.push(eventData);
+
+        return this.events = events;
+    }
+
+    static changeEvent(id, newEventData) {
+        const events = this.events;
+
+        const eventToChange = events.find(e => e.id == id);
+
+        for (const key in newEventData) {
+            const value = newEventData[key];
+            eventToChange[key] = value;
+        }
+        
+        return this.events = events;
+    }
+
+    static deleteEvent(id) {
+        const events = this.events;
+        let eventIndex = events.findIndex(e => e.id == id)
+        events.splice(eventIndex, 1);
+        
+        return this.events = events;
+    }
+}
+
+export default EventHandler;

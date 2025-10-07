@@ -15,7 +15,6 @@ function DaysProvider({ children }) {
             return dateAfterDays(i - 4, time.getTime());
         });
         setDays(daysToGenerate.map(v=>new Date(v)));
-        console.log(days);
     }, [])
 
     return (

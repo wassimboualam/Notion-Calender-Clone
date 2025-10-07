@@ -6,12 +6,13 @@ import "./layout.css";
 import { TimeContext } from "../providers/Time";
 import { DaysContext } from "../providers/Days";
 import updateTableStyle from "../utils/updateTableStyle";
+import { EventsContext } from "../providers/Events";
 
 
 export default function CalenderTable(props) {
     const {time, setTime} = useContext(TimeContext);
     const {days, setDays} = useContext(DaysContext);
-    
+    // const { events } = useContext(EventsContext);
 
     return (
     <div className="table" style={updateTableStyle(time)} onScroll={()=>console.log("hi")}>
