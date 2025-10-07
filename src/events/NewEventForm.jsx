@@ -1,9 +1,32 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import EventHandler from "../eventApi/eventHandler";
 
 function NewEventForm(props) {
     const formRef = useRef();
-    const today = new Date();
+    
+    useEffect(()=>{
+        // makes the values of the date inputs the current date
+        // it doesn't work somehow directly on the input                                            aaaaqqqq                                                                                                                                                                                                                qtag
+        const today = new Date();
+        formRef.current.querySelectorAll("[type='date']")
+        .forEach(input => {
+            input.value = today.toISOString().substring(0,10)
+        });
+    }, []);
+
+
+    const onSubmit = e => {
+        e.preventDefault();
+        const inputs = [...formRef.current.querySelectorAll("input:not([type='submit'])")];
+        const newEvent = inputs.reduce((t,v) => {
+                return {...t, [v.name]: v.value};
+            },
+        {});
+        
+        EventHandler.createEvent(newEvent);
+
+        inputs.forEach(input => input.value = "");
+    }
     
     return (
         <form action="" ref={formRef}>
@@ -27,15 +50,7 @@ function NewEventForm(props) {
             <label htmlFor="">Description: </label>
             <input type="text" name="description" /> <br />
 
-            <input type="submit" onClick={e=>{
-                e.preventDefault();
-                const newEvent = 
-                [...formRef.current.querySelectorAll("input")]
-                .reduce((t,v) => {return {...t, [v.name]: v.value};},
-                    // {console.log("t: ");console.log(t);console.log("v: ");console.log(v);return {...t, ...v.value};}, 
-                    {});
-                EventHandler.createEvent(newEvent);
-            }} value="Submit event"/>
+            <input type="submit" onClick={onSubmit} value="Submit event"/>
         </form>
     )
 }
