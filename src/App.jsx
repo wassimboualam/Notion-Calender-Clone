@@ -9,12 +9,12 @@ function App() {
 
   return (
     <>
-    <NewEventForm />
       
     <TimeProvider>
       <DaysProvider>
         <EventsProvider>
 
+          <NewEventForm />
           <CalenderTable />
           
         </EventsProvider>

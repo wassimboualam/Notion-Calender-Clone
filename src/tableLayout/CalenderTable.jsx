@@ -12,10 +12,10 @@ import { EventsContext } from "../providers/Events";
 export default function CalenderTable(props) {
     const {time, setTime} = useContext(TimeContext);
     const {days, setDays} = useContext(DaysContext);
-    // const { events } = useContext(EventsContext);
+    const { events } = useContext(EventsContext);
 
     return (
-    <div className="table" style={updateTableStyle(time)} onScroll={()=>console.log("hi")}>
+    <div className="table" onClick={()=>console.log(events)} style={updateTableStyle(time)} onScroll={()=>console.log("hi")}>
         <DatesRow />
         <div className="table-body">
             <HoursColumn />

@@ -7,10 +7,10 @@ class EventHandler {
         return localEvents?localEvents:[];
     }
 
-    static set events(e) {
+    static set events(newEvents) {
         localStorage.setItem(
             "events", 
-            JSON.stringify(e)
+            JSON.stringify(newEvents)
         );
     }
 
@@ -19,9 +19,11 @@ class EventHandler {
         return events.find(event=>event.id == id);
     }
 
-    static createEvent(eventData="") {
+    static createEvent(eventData={}) {
         const events = this.events;
-
+        eventData.id = events.reduce((t,v)=>{
+            return t>v?t:v;
+        },1) + 1
         events.push(eventData);
 
         return this.events = events;
