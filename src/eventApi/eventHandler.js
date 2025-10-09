@@ -21,9 +21,11 @@ class EventHandler {
 
     static createEvent(eventData={}) {
         const events = this.events;
+        // Gets the highest id + 1
         eventData.id = events.reduce((t,v)=>{
-            return t>v?t:v;
+            return t.id>v.id?t.id:v.id;
         },1) + 1
+
         events.push(eventData);
 
         return this.events = events;

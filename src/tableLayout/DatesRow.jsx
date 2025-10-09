@@ -1,6 +1,6 @@
 import { useContext } from "react";
 import formatDay from "../utils/formatDay";
-import { DaysContext } from "../providers/Days";
+import { DaysContext } from "../providers/DaysProvider";
 
 export default function DatesRow(props) {
     const { days } = useContext(DaysContext);

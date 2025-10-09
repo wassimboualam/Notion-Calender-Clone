@@ -5,16 +5,19 @@ const EventsContext = createContext(null);
 
 function EventsProvider({ children }) {
     const [ events, setEvents ] = useState();
+    const setNewEvents = (e) => {
+        EventHandler.createEvent(e)
+        setEvents(EventHandler.events);
+    }
 
     useEffect(() => {
         // Retrieves events
         setEvents(EventHandler.events);
-        console.log(events);
     }, [])
 
 
     return (
-        <EventsContext.Provider value={{ events, setEvents }}>
+        <EventsContext.Provider value={{ events, setEvents, setNewEvents }}>
             {children}
         </EventsContext.Provider>
     );

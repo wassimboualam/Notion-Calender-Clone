@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import CalenderTable from './tableLayout/CalenderTable'
-import { TimeProvider } from './providers/Time'
-import { DaysProvider } from './providers/Days'
+import { TimeProvider } from './providers/TimeProvider'
+import { DaysProvider } from './providers/DaysProvider'
 import NewEventForm from './events/NewEventForm'
-import { EventsProvider } from './providers/Events'
+import { EventsProvider } from './providers/EventsProvider'
 
 function App() {
 

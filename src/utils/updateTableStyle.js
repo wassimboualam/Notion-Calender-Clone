@@ -1,7 +1,3 @@
-import { useContext } from "react";
-import { TimeContext } from "../providers/Time";
-
-
 const cellDimentions = {
     width: 120,
     height: 60

@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import dateAfterDays from "../utils/dateAfterDays";
-import { TimeContext } from "./Time";
+import { TimeContext } from "./TimeProvider";
 
 const DaysContext = createContext(null);
 

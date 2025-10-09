@@ -3,19 +3,22 @@ import DatesRow from "./DatesRow";
 import DayColumn from "./DayColumn";
 import HoursColumn from "./HoursColumn";
 import "./layout.css";
-import { TimeContext } from "../providers/Time";
-import { DaysContext } from "../providers/Days";
+import { TimeContext } from "../providers/TimeProvider";
+import { DaysContext } from "../providers/DaysProvider";
 import updateTableStyle from "../utils/updateTableStyle";
-import { EventsContext } from "../providers/Events";
+import { EventsContext } from "../providers/EventsProvider";
+import Event from "../events/Event";
 
 
 export default function CalenderTable(props) {
     const {time, setTime} = useContext(TimeContext);
     const {days, setDays} = useContext(DaysContext);
     const { events } = useContext(EventsContext);
+    console.log(events);
 
     return (
-    <div className="table" onClick={()=>console.log(events)} style={updateTableStyle(time)} onScroll={()=>console.log("hi")}>
+    <div className="table" onClick={()=>console.log(events[0])} style={updateTableStyle(time)} onScroll={()=>console.log("hi")}>
+        <Event height="20" event={events[0]}></Event>
         <DatesRow />
         <div className="table-body">
             <HoursColumn />

@@ -1,10 +1,10 @@
 import { useContext, useEffect, useRef } from "react";
 import EventHandler from "../eventApi/eventHandler";
-import { EventsContext } from "../providers/Events";
+import { EventsContext } from "../providers/EventsProvider";
 
 function NewEventForm(props) {
     const formRef = useRef();
-    const { setEvents } = useContext(EventsContext);
+    const { events, setNewEvents } = useContext(EventsContext);
     
     useEffect(()=>{
         // makes the values of the date inputs the current date
@@ -25,8 +25,8 @@ function NewEventForm(props) {
             },
         {});
         
-        EventHandler.createEvent(newEvent);
-        setEvents(EventHandler.events);
+        
+        setNewEvents(newEvent);
 
         inputs.forEach(input => input.value = "");
     }
