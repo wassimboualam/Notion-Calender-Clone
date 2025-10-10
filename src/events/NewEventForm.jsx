@@ -25,7 +25,15 @@ function NewEventForm(props) {
             },
         {});
         
-        
+        // Puts date and time together
+        newEvent.start = `${newEvent.startDate} ${newEvent.startTime}`;
+        newEvent.startDate = undefined
+        newEvent.startTime = undefined
+
+        newEvent.end = `${newEvent.endDate} ${newEvent.endTime}`;
+        newEvent.endDate = undefined
+        newEvent.endTime = undefined
+
         setNewEvents(newEvent);
 
         inputs.forEach(input => input.value = "");
