@@ -1,3 +1,5 @@
+import eventSchema from "./eventSchema";
+
 class EventHandler {
     static get events() {
         const localEvents = JSON.parse(
@@ -14,6 +16,19 @@ class EventHandler {
     }
 
     static set events(newEvents) {
+        // checks if you have all necessery properties
+        // before setting the new events
+        newEvents.forEach((event, eventIndex) => {
+            console.log(event)
+            eventSchema.forEach(eAtt=>{
+                if (event[eAtt] === undefined) {
+                    console.log(newEvents)
+                    throw new Error(`The event of index ${eventIndex} doesn't have the property ${eAtt}`);
+                }
+            })
+        });
+
+        // Sets events in localStorage
         localStorage.setItem(
             "events", 
             JSON.stringify(newEvents)
