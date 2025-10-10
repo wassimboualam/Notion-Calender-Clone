@@ -4,6 +4,12 @@ class EventHandler {
             localStorage.getItem("events")
         );
 
+        // converts string date value into Date object
+        localEvents.forEach(e => {
+            e.start = new Date(e.start);
+            e.end = new Date(e.end);
+        });
+
         return localEvents?localEvents:[];
     }
 
