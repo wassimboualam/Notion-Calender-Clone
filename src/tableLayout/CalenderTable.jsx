@@ -14,8 +14,7 @@ export default function CalenderTable(props) {
     const {time, setTime} = useContext(TimeContext);
     const {days, setDays} = useContext(DaysContext);
     const { events } = useContext(EventsContext);
-    console.log(events);
-
+    
     return (
     <div className="table" onClick={()=>console.log(events[0])} style={updateTableStyle(time)} onScroll={()=>console.log("hi")}>
         <Event height="20" event={events[0]}></Event>
@@ -24,7 +23,16 @@ export default function CalenderTable(props) {
             <HoursColumn />
             <div className="days">
                 {days.map(day => 
-                    <DayColumn day={day}/>
+                    {
+                        const eventsOfTheDay = []
+                        for (let i = 0; i < events.length; i++) {
+                            const event = events[i];
+                            if (event.start.toDateString() == day.toDateString()) {
+                                eventsOfTheDay.push(event);
+                            }
+                        }
+                        return <DayColumn day={day} events={eventsOfTheDay}/>;
+                    }
                 )}
             </div>
         </div>
