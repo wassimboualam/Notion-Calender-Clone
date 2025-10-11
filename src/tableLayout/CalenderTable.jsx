@@ -11,8 +11,8 @@ import Event from "../events/Event";
 
 
 export default function CalenderTable(props) {
-    const {time, setTime} = useContext(TimeContext);
-    const {days, setDays} = useContext(DaysContext);
+    const { time } = useContext(TimeContext);
+    const { days } = useContext(DaysContext);
     const { events } = useContext(EventsContext);
     
     return (

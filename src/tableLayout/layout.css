@@ -38,10 +38,6 @@
     display: flex;
 }
 
-.day {
-    position: relative;
-}
-
 .today {
     color: black;
     font-weight: 600;
@@ -90,4 +86,16 @@
         height: 3px;
         margin: 0px;
     }
+}
+
+.day {
+    position: relative;
+}
+
+.event {
+    position: absolute;
+    background-color: skyblue;
+    width: calc(var(--cell-width)*0.9);
+    box-sizing: border-box;
+    border: 1px solid black;
 }

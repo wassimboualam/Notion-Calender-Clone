@@ -1,10 +1,13 @@
 import EventHandler from "../eventApi/eventHandler";
+import { calcEventHeight, calcTop } from "../utils/calcHeightAndTop";
 
 function Event(props) {
     const { event, height } = props;
 
     return (
-        <div style={{height: height+"px"}}>{event.name}</div>
+        <div className="event" style={{height: calcEventHeight(event), top: calcTop(event)}}>
+            {event.name}
+        </div>
     )
 
     
