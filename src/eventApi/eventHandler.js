@@ -19,7 +19,6 @@ class EventHandler {
         // checks if you have all necessery properties
         // before setting the new events
         newEvents.forEach((event, eventIndex) => {
-            console.log(event)
             eventSchema.forEach(eAtt=>{
                 if (event[eAtt] === undefined) {
                     console.log(newEvents)

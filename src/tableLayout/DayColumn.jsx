@@ -2,9 +2,12 @@ import { useContext, useEffect } from "react";
 import isToday from "../utils/isToday";
 import { EventsContext } from "../providers/EventsProvider";
 import Event from "../events/Event";
+import eventsPerDay from "../utils/eventsPerDay";
 
 export default function DayColumn(props) {
-    const { day, events } = props;
+    const { day } = props;
+    const { pseudoEvents } = useContext(EventsContext);
+    let events = eventsPerDay(day, pseudoEvents);
     return (
     <div className={"day "+(isToday(day)?"today":"")} data-day={day}>
         <div className="time-line follow-time"></div>
