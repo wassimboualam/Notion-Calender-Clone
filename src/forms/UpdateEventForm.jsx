@@ -4,7 +4,7 @@ import { EventsContext } from "../providers/EventsProvider";
 
 function UpdateEventForm(props) {
     const formRef = useRef();
-    const { events, setNewEvents } = useContext(EventsContext);
+    const { events, setEventsAfterUpdate } = useContext(EventsContext);
     
     useEffect(()=>{
         // makes the values of the date inputs the current date
@@ -25,8 +25,17 @@ function UpdateEventForm(props) {
             },
         {});
 
+        // Puts date and time together
+        newEvent.start = `${newEvent.startDate} ${newEvent.startTime}`;
+        newEvent.startDate = undefined
+        newEvent.startTime = undefined
+
+        newEvent.end = `${newEvent.endDate} ${newEvent.endTime}`;
+        newEvent.endDate = undefined
+        newEvent.endTime = undefined
+
         // Update event
-        
+        setEventsAfterUpdate(newEvent.id, newEvent);
         
         // Empty out form
         inputs.forEach(input => input.value = "");

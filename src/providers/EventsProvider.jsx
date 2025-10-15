@@ -13,10 +13,21 @@ function EventsProvider({ children }) {
     // This is for events that go beyond a day
     const pseudoEvents = eventsToPseudoEvents(events);
 
+    // This is for when an event is updated
+    const setEventsAfterUpdate = (id, e) => {
+        EventHandler.changeEvent(id, e);
+        setEvents(EventHandler.events);
+    }
 
 
     return (
-        <EventsContext.Provider value={{ events, setEvents, setNewEvents, pseudoEvents }}>
+        <EventsContext.Provider value={{ 
+            events, 
+            setEvents, 
+            setNewEvents, 
+            pseudoEvents, 
+            setEventsAfterUpdate 
+        }}>
             {children}
         </EventsContext.Provider>
     );
