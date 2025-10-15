@@ -41,6 +41,7 @@ function NewEventForm(props) {
     
     return (
         <form action="" ref={formRef}>
+            <h3>New event form</h3>
             <label htmlFor="">Name: </label>
             <input type="text" name="name" /> <br />
 

@@ -6,7 +6,7 @@ function Event(props) {
 
     return (
         <div className="event" style={{height: calcEventHeight(event), top: calcTop(event)}}>
-            {event.name}
+            {event.name} ({event.id})
         </div>
     )
 
