@@ -17,7 +17,7 @@ export default function CalenderTable(props) {
     const { events, pseudoEvents } = useContext(EventsContext);
     
     return (
-    <div className="table" onClick={()=>console.log(pseudoEvents)} style={updateTableStyle(time)} onScroll={()=>console.log("hi")}>
+    <div className="table"  style={updateTableStyle(time)} onScroll={()=>console.log("hi")}>
         <Event height="20" event={events[0]}></Event>
         <DatesRow />
         <div className="table-body">

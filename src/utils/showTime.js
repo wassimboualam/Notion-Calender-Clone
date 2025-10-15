@@ -13,3 +13,4 @@ function addZero(num) {
 }
 
 export default showTime;
+export {addZero};

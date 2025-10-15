@@ -5,6 +5,7 @@ import { DaysProvider } from './providers/DaysProvider'
 import NewEventForm from './forms/NewEventForm'
 import { EventsProvider } from './providers/EventsProvider'
 import Forms from './forms/Forms'
+import { SelectedEventProvider } from './providers/SelectedEventProvider'
 
 function App() {
 
@@ -13,12 +14,14 @@ function App() {
       
     <TimeProvider>
       <DaysProvider>
-        <EventsProvider>
+        <SelectedEventProvider>
+          <EventsProvider>
 
-          <Forms />
-          <CalenderTable />
-          
-        </EventsProvider>
+            <Forms />
+            <CalenderTable />
+            
+          </EventsProvider>
+        </SelectedEventProvider>
       </DaysProvider>
     </TimeProvider>
     </>
